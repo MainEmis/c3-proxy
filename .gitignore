@@ -1,0 +1,7 @@
+src/secrets.h
+.pio/
+sdkconfig*
+!sdkconfig.defaults
+.DS_Store
+*.log
+*.bin

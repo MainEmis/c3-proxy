@@ -1,0 +1,18 @@
+// Pegar en https://login.tailscale.com/admin/acls (JSON editor).
+// Reemplaza SOLO el bloque "grants" (o "acls") y agrega tagOwners y hosts. Conserva "ssh" y demas.
+// Menos equipos que vean la placa = netmap mas chico = menos RAM en la C3.
+{
+	"tagOwners": {
+		"tag:esp-proxy": ["autogroup:admin"],
+	},
+	"hosts": {
+		"macbook": "100.64.0.1", // cambia por la IP Tailscale de tu equipo
+		"vps":     "100.64.0.2", // idem (o borra la linea y quitalo de grants)
+	},
+	"grants": [
+		// Tus dispositivos entre si, como antes
+		{"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]},
+		// Solo estos dos -> proxy, solo 8080. La placa (tag) no puede iniciar conexiones.
+		{"src": ["macbook", "vps"], "dst": ["tag:esp-proxy"], "ip": ["tcp:8080"]},
+	],
+}
