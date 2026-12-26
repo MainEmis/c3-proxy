@@ -2,9 +2,7 @@
 
 Proxy HTTP/HTTPS sobre una Seeed XIAO ESP32C3. Permite salir a internet con la IP de tu casa desde cualquier equipo autorizado de tu tailnet, sin abrir puertos en el router.
 
-```
-tu equipo ──Tailscale──> ESP32C3 :8080 ──Wi-Fi de casa──> internet
-```
+![Tu equipo llega por Tailscale a la ESP32C3, que sale a internet por el Wi-Fi de casa](docs/arquitectura.svg)
 
 ## Características
 
@@ -14,6 +12,12 @@ tu equipo ──Tailscale──> ESP32C3 :8080 ──Wi-Fi de casa──> intern
 - Rechaza destinos privados, loopback, link-local, multicast y `100.64.0.0/10`, validando la IP ya resuelta.
 - 2 conexiones simultáneas, 15 s para conectar, 60 s de inactividad.
 - Límite de requests por hora.
+
+## Flujo de un request
+
+<p align="center">
+  <img src="docs/flujo.svg" width="460" alt="Validaciones de cada request y el código de error de cada una">
+</p>
 
 ## Requisitos
 
